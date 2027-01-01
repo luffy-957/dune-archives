@@ -3,6 +3,7 @@ import {NavLink,Link,Outlet} from 'react-router-dom'
 import {motion,useReducedMotion} from 'framer-motion'
 import sections from '../data/sections.json'
 import {useArchive} from '../store'
+import Search from './Search'
 import Horizon from './Horizon'
 
 function Boot(){
@@ -56,7 +57,7 @@ export default function Layout(){
           <small>{String(i+1).padStart(2,'0')}</small> {name}
         </NavLink>)}
       </nav>
-      <main><Outlet/></main>
+      <main><Search/><Outlet/></main>
     </div>
     <footer className="mt-10 meta">Imperial records // Unofficial fan project</footer>
   </div>
