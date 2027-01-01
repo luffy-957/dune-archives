@@ -2,6 +2,7 @@ import React from 'react'
 import {Link,useParams} from 'react-router-dom'
 import records from '../data/records.json'
 import {useArchive} from '../store'
+import {MapView,Family} from './Views'
 import sections from '../data/sections.json'
 
 export const find=id=>records.find(r=>r.id===id)
@@ -19,14 +20,16 @@ export function Directory(){
   return <>
     <small>Directory / {key.padStart(2,'0')}</small>
     <h1 className="mb-5">{title}</h1>
-    {!list.length ? <p>No records saved yet.</p> :
+    {number===3 && <MapView/>}
+    {number===10 ? <Family/> : !list.length ? <p>No records saved yet.</p> :
       <select className="mb-4" aria-label="Filter by tag" value={tag} onChange={e=>set(e.target.value)}>
         <option value="">All tags</option>
         {[...new Set(list.map(r=>r.tag))].map(t=><option key={t}>{t}</option>)}
       </select>}
-    <div className="grid gap-3">
+    {number===8 && <p>Chronology · Dune / Select an event to open its file.</p>}
+    <div className={number===8?'grid gap-6 border-l-2 pl-5':'grid gap-3'}>
       {list.filter(r=>!tag||r.tag===tag).map(r=><Link className="panel !p-5" key={r.id} to={'/file/'+r.id}>
-        <small>{r.tag}</small>
+        <small>{number===8?'◉ Event ':''}{r.tag}</small>
         <h2>{r.name} ↗</h2>
         <p>{r.text}</p>
       </Link>)}
