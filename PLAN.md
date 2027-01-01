@@ -24,4 +24,4 @@ Local storage holds theme, sound, bookmark ids and spoiler preference.
 - [x] Planet map, chronology and family trees
 - [x] Commands, random lore and synthesized sound
 - [x] Mobile and keyboard checks, documentation and Vercel
-- [ ] Open dev to main pull request
+- [x] Open dev to main pull request #1
