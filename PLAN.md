@@ -20,7 +20,7 @@ Local storage holds theme, sound, bookmark ids and spoiler preference.
 - [x] Setup, theme, bundled fonts and routing
 - [x] Dashboard, navigation and boot
 - [x] JSON encyclopedia and dossiers
-- [ ] Search, filters, spoiler controls and bookmarks
+- [x] Search, filters, spoiler controls and bookmarks
 - [ ] Planet map, chronology and family trees
 - [ ] Commands, random lore and synthesized sound
 - [ ] Mobile and keyboard checks, documentation and Vercel
