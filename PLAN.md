@@ -18,7 +18,7 @@ Local storage holds theme, sound, bookmark ids and spoiler preference.
 
 ## Checklist
 - [x] Setup, theme, bundled fonts and routing
-- [ ] Dashboard, navigation and boot
+- [x] Dashboard, navigation and boot
 - [ ] JSON encyclopedia and dossiers
 - [ ] Search, filters, spoiler controls and bookmarks
 - [ ] Planet map, chronology and family trees
