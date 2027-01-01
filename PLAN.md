@@ -17,7 +17,7 @@ Only explicitly revealed spoiler fields and edges may render.
 Local storage holds theme, sound, bookmark ids and spoiler preference.
 
 ## Checklist
-- [ ] Setup, theme, bundled fonts and routing
+- [x] Setup, theme, bundled fonts and routing
 - [ ] Dashboard, navigation and boot
 - [ ] JSON encyclopedia and dossiers
 - [ ] Search, filters, spoiler controls and bookmarks
