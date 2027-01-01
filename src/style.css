@@ -23,3 +23,17 @@ p {max-width:72ch;margin:1rem 0}
 .cursor {animation:blink 1s steps(2) infinite}
 @keyframes blink {50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#records:focus {outline:none}
+input::placeholder {color:var(--ink);opacity:.75}
+nav .active {background:var(--panel);box-shadow:inset 3px 0 var(--fire)}
+svg a:focus-visible circle {stroke:var(--blue);stroke-width:4px}
+@media(max-width:767px){
+ nav {scrollbar-color:var(--gold) var(--panel);padding:.3rem}
+ nav a {flex-shrink:0}
+ header code {display:none}
+ input,select {font-size:16px;max-width:100%}
+ button,select,input {min-height:44px}
+ main svg[aria-hidden] {height:75%;bottom:0;right:-75px}
+ main .relative.overflow-hidden {background:#160f0b}
+ .brand {flex-basis:100%}
+}
