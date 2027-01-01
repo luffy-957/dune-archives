@@ -2,6 +2,11 @@
 
 An unofficial fan encyclopedia presented as an Imperial archive terminal.
 
+[Open Dune Archives](https://luffy-957.github.io/dune-archives/)
+
+GitHub Actions publishes successful builds from dev to GitHub Pages.
+Pages uses hash routes so shared dossier links work after a refresh.
+
 ## Local development
 
 Use Node 22.14 or compatible and npm. From the repository root run
