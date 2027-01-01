@@ -1,5 +1,5 @@
 import React from 'react'
-import {NavLink,Link,Outlet} from 'react-router-dom'
+import {NavLink,Link,Outlet,useLocation} from 'react-router-dom'
 import {motion,useReducedMotion} from 'framer-motion'
 import sections from '../data/sections.json'
 import {useArchive} from '../store'
@@ -7,7 +7,7 @@ import Terminal from './Terminal'
 import Search from './Search'
 import Horizon from './Horizon'
 
-function Boot(){
+function Boot({children}){
   const reduced=useReducedMotion()
   const line='Connecting to Imperial memory banks... Access granted.'
   const [n,set]=React.useState(0)
@@ -16,7 +16,7 @@ function Boot(){
     const timer=setTimeout(()=>set(n+1),32)
     return ()=>clearTimeout(timer)
   },[n,reduced])
-  if(reduced || n>=line.length)return null
+  if(reduced || n>=line.length)return children
   return <div className="fixed inset-0 z-10 bg-black grid place-content-center p-6 gap-6">
     <code style={{color:'#ffbd69'}}>{line.slice(0,n)}█</code>
     <button autoFocus onClick={()=>set(line.length)}>Skip boot →</button>
@@ -44,22 +44,33 @@ export function Dashboard(){
 
 export default function Layout(){
   const {light,toggle}=useArchive()
-  return <div className="max-w-7xl mx-auto p-4 md:p-8">
-    <Boot/>
+  const {pathname}=useLocation()
+  const content=React.useRef(null)
+  React.useEffect(()=>{
+    window.scrollTo(0,0)
+    content.current?.focus({preventScroll:true})
+  },[pathname])
+  return <Boot><div className="max-w-7xl mx-auto p-4 md:p-8">
+    <a className="sr-only focus:not-sr-only" href="#records">Skip to records</a>
     <header className="flex flex-wrap gap-3 items-center mb-6">
       <Link className="brand mr-auto !text-lg" to="/">◈ DUNE ARCHIVES</Link>
+      <a href="#console" onClick={()=>document.querySelector('[name=command]')?.focus()}>›_ Terminal</a>
       <code>● ONLINE</code>
       <button onClick={()=>toggle('light')}>{light?'Dark':'Light'} desert</button>
     </header>
     <div className="grid md:grid-cols-[220px_1fr] gap-6">
       <nav aria-label="Directory" className="flex overflow-auto md:flex-col gap-1">
-        <NavLink to="/" className="p-2">⌂ Dashboard</NavLink>
+        <NavLink to="/" className="p-2 whitespace-nowrap">⌂ Dashboard</NavLink>
         {sections.map((name,i)=><NavLink className="p-2 whitespace-nowrap" key={name} to={'/section/'+(i+1)}>
           <small>{String(i+1).padStart(2,'0')}</small> {name}
         </NavLink>)}
       </nav>
-      <main><Search/><Outlet/><Terminal/></main>
+      <main>
+        <Search/>
+        <div ref={content} id="records" tabIndex={-1} key={pathname}><Outlet/></div>
+        <div id="console"><Terminal/></div>
+      </main>
     </div>
     <footer className="mt-10 meta">Imperial records // Unofficial fan project</footer>
-  </div>
+  </div></Boot>
 }
