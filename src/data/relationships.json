@@ -1,0 +1,7 @@
+[{"from":"paul","to":"jessica","label":"Mother","inverse":"Son"},
+{"from":"paul","to":"leto","label":"Father","inverse":"Son"},
+{"from":"jessica","to":"leto","label":"Partner","inverse":"Partner"},
+{"from":"paul","to":"chani","label":"Partner","inverse":"Partner","spoiler":true},
+{"from":"feyd","to":"baron","label":"Uncle","inverse":"Nephew"},
+{"from":"jessica","to":"baron","label":"Father","inverse":"Daughter","spoiler":true},
+{"from":"chani","to":"stilgar","label":"Naib","inverse":"Member of his sietch"}]
