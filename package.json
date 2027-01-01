@@ -1,0 +1,23 @@
+{
+  "name": "dune-archives",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19",
+    "react-router-dom": "7",
+    "tailwindcss": "4",
+    "zustand": "5",
+    "framer-motion": "12",
+    "vite": "6",
+    "@fontsource/orbitron": "5",
+    "@fontsource/ibm-plex-mono": "5",
+    "@fontsource/vt323": "5",
+    "@tailwindcss/vite": "4"
+  }
+}
